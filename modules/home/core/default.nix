@@ -4,6 +4,7 @@
 
   imports = [
     ./lf.nix
+    ./direnv.nix
     ./neovim.nix
     ./fish.nix
     ./git.nix
