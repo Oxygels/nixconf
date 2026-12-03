@@ -18,6 +18,7 @@
       # Clipboard: OSC 52 plus Windows clipboard via clip.exe (WSL interop)
       set -s set-clipboard on
       set -s copy-command clip.exe
+      set -g allow-passthrough on
 
       bind -n M-C-Left previous-window
       bind -n M-C-Right next-window
