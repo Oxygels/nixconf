@@ -6,6 +6,7 @@
     context = ./opencode/AGENTS.md;
     cli = {
       session.sidebar = "auto";
+      session.verbosity = "high";
       theme.name = "catppuccin";
       diffs.source = "turn";
     };
