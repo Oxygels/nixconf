@@ -1,7 +1,4 @@
-{ pkgs, ... }:
 {
-  home.packages = [ pkgs.nvtopPackages.amd ];
-
   # Disable subpixel rendering for the OLED screen
   fonts.fontconfig = {
     enable = true;

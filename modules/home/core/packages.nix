@@ -10,5 +10,6 @@
     lazygit
     openssl
     lsof
+    nvtop
   ];
 }
