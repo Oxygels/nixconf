@@ -55,6 +55,7 @@
           gui ? true,
           disk ? true,
           secrets ? true,
+          secretModules ? [ "${secret}/home" ],
           extraModules ? [ ],
         }:
         nixpkgs.lib.nixosSystem {
@@ -76,10 +77,9 @@
                 ./hosts/${hostname}/home.nix
               ]
               ++ nixpkgs.lib.optional gui ./modules/home/gui
-              ++ nixpkgs.lib.optionals secrets [
-                sops-nix.homeManagerModules.sops
-                "${secret}/home"
-              ];
+              ++ nixpkgs.lib.optionals secrets (
+                [ sops-nix.homeManagerModules.sops ] ++ secretModules
+              );
             }
           ]
           ++ nixpkgs.lib.optionals gui [
@@ -109,7 +109,8 @@
           username = "oxy";
           gui = false;
           disk = false;
-          secrets = false;
+          secrets = true;
+          secretModules = [ "${nixconf-s-wsl}/home" ];
           extraModules = [
             nixos-wsl.nixosModules.default
             "${nixconf-s-wsl}"

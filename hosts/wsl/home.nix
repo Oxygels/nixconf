@@ -1,5 +1,8 @@
-{ ... }:
+{ lib, ... }:
 {
+  # settings.json on WSL is owned by sops
+  programs.claude-code.settings = lib.mkForce { };
+
   programs.fish.interactiveShellInit = ''
     if status is-interactive; and not set -q TMUX
       exec tmux new-session -A -s main
