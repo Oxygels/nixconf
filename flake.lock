@@ -59,11 +59,11 @@
     "nixconf-s-wsl": {
       "flake": false,
       "locked": {
-        "lastModified": 1795787736,
-        "narHash": "sha256-oX4XYgXvcBcWPbcfP9VWCJ5zM6POAaTzPCET6I/3Vm8=",
+        "lastModified": 1796739190,
+        "narHash": "sha256-/1VAsk+2rydVEK3PMcqZBVAfU/eBKA0dZGMys7ymiNk=",
         "ref": "refs/heads/main",
-        "rev": "e3f534d7ef3acc17c6418a04ec4eb1f345f35d24",
-        "revCount": 1,
+        "rev": "658ee32f33d332fa6789b4cd37524cb42f6e1d86",
+        "revCount": 2,
         "type": "git",
         "url": "ssh://git@github.com/Oxygels/nixconf-s-wsl.git"
       },
