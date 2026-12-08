@@ -58,6 +58,99 @@
           wet = 0.0;
         };
       };
+      output = {
+        blocklist = [ ];
+        "bass_enhancer#0" = {
+          amount = 4.0;
+          blend = 0.0;
+          bypass = false;
+          floor = 20.0;
+          "floor-active" = false;
+          harmonics = 8.5;
+          "input-gain" = 0.0;
+          "output-gain" = 0.0;
+          scope = 100.0;
+        };
+        plugins_order = [
+          "bass_enhancer#0"
+          "crystalizer#0"
+        ];
+        "crystalizer#0" = {
+          "adaptive-intensity" = true;
+          bypass = false;
+          band0 = {
+            bypass = false;
+            intensity = 0.0;
+            mute = false;
+          };
+          band1 = {
+            bypass = false;
+            intensity = 0.0;
+            mute = false;
+          };
+          band2 = {
+            bypass = false;
+            intensity = 0.0;
+            mute = false;
+          };
+          band3 = {
+            bypass = false;
+            intensity = 0.0;
+            mute = false;
+          };
+          band4 = {
+            bypass = false;
+            intensity = 0.0;
+            mute = false;
+          };
+          band5 = {
+            bypass = false;
+            intensity = 0.0;
+            mute = false;
+          };
+          band6 = {
+            bypass = false;
+            intensity = 0.0;
+            mute = false;
+          };
+          band7 = {
+            bypass = false;
+            intensity = 0.0;
+            mute = false;
+          };
+          band8 = {
+            bypass = false;
+            intensity = 0.0;
+            mute = false;
+          };
+          band9 = {
+            bypass = false;
+            intensity = 0.0;
+            mute = false;
+          };
+          band10 = {
+            bypass = false;
+            intensity = 0.0;
+            mute = false;
+          };
+          band11 = {
+            bypass = false;
+            intensity = 0.0;
+            mute = false;
+          };
+          band12 = {
+            bypass = false;
+            intensity = 0.0;
+            mute = false;
+          };
+          "fixed-quantum" = false;
+          "input-gain" = 0.0;
+          "output-gain" = 0.0;
+          oversampling = true;
+          "oversampling-quality" = 5.0;
+          "transition-band" = 120.0;
+        };
+      };
     };
   };
 }
