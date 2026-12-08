@@ -1,12 +1,10 @@
-{ lib, ... }:
+{ ... }:
 {
   programs.fish.interactiveShellInit = ''
     if status is-interactive; and not set -q TMUX
       exec tmux new-session -A -s main
     end
   '';
-
-  programs.fish.shellAliases.o = lib.mkForce "env NODE_TLS_REJECT_UNAUTHORIZED=0 opencode";
 
   programs.tmux = {
     enable = true;

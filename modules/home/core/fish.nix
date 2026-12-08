@@ -11,8 +11,6 @@
       # External tools
       lg = "lazygit";
       cl = "claude";
-      # Not `oc`: fish embeds an OpenShift completion that runs `oc completion fish | source`
-      o = "opencode";
       c = "bat";
       l = "eza -l";
       ll = "eza -la";
