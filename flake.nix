@@ -23,7 +23,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    secret = {
+    nixconf-s = {
       url = "git+ssh://git@github.com/Oxygels/nixconf-s.git";
       flake = false;
     };
@@ -42,7 +42,7 @@
       disko,
       nixos-wsl,
       sops-nix,
-      secret,
+      nixconf-s,
       nixconf-s-wsl,
       ...
     }@inputs:
@@ -55,7 +55,7 @@
           gui ? true,
           disk ? true,
           secrets ? true,
-          secretModules ? [ "${secret}/home" ],
+          secretModules ? [ "${nixconf-s}/home" ],
           extraModules ? [ ],
         }:
         nixpkgs.lib.nixosSystem {
@@ -77,9 +77,7 @@
                 ./hosts/${hostname}/home.nix
               ]
               ++ nixpkgs.lib.optional gui ./modules/home/gui
-              ++ nixpkgs.lib.optionals secrets (
-                [ sops-nix.homeManagerModules.sops ] ++ secretModules
-              );
+              ++ nixpkgs.lib.optionals secrets ([ sops-nix.homeManagerModules.sops ] ++ secretModules);
             }
           ]
           ++ nixpkgs.lib.optionals gui [
