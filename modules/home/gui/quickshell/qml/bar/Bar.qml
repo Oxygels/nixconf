@@ -30,6 +30,7 @@ PanelWindow {
 
     Clock {}
     Workspaces { monitor: Hyprland.monitorFor(bar.modelData) }
+    DatePill { window: bar }
   }
 
   // Right
