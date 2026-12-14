@@ -11,10 +11,11 @@ PopupWindow {
 
   property int year: new Date().getFullYear()
   property int month: new Date().getMonth()
-  readonly property var today: new Date()
+  property var today: new Date()
 
   function open() {
     const d = new Date();
+    today = d;
     year = d.getFullYear();
     month = d.getMonth();
     visible = true;
