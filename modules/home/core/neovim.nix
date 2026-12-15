@@ -88,6 +88,8 @@ in
       # markdown
       marksman
       markdownlint-cli2
+      # tailwind
+      tailwindcss-language-server
       # lua
       lua-language-server
       stylua
