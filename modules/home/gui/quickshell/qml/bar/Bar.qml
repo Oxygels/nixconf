@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Wayland
 import qs.components
 import qs.services
 import qs.theme
@@ -16,6 +17,8 @@ PanelWindow {
   color: "transparent"
   implicitHeight: Theme.barHeight
   anchors { top: true; left: true; right: true }
+  // Layer surfaces get no keys by default; take them when clicked (calendar ESC).
+  WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
 
   // Left
   WindowTitle {
