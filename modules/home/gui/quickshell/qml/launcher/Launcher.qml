@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import Quickshell.Widgets
@@ -26,8 +27,23 @@ PanelWindow {
 
   Component.onCompleted: search.forceActiveFocus()
 
+  // Launch counts per desktop entry id, persisted across shell restarts.
+  FileView {
+    id: stateFile
+    path: Quickshell.statePath("launcher.json")
+    blockLoading: true
+    printErrors: false
+    JsonAdapter { id: state; property var counts: ({}) }
+  }
+
+  function uses(e) { return state.counts[e.id] ?? 0; }
+
   function launch(entry) {
     if (!entry) return;
+    const c = Object.assign({}, state.counts);
+    c[entry.id] = (c[entry.id] ?? 0) + 1;
+    state.counts = c;
+    stateFile.writeAdapter();
     // execDetached's object-literal overload (command + workingDirectory) fails to
     // convert from JS to its C++ value type when called imperatively like this ("Could
     // not convert argument 0 ... to ProcessContext"), so it silently does nothing. Only
@@ -56,11 +72,11 @@ PanelWindow {
   readonly property var results: {
     const q = query.trim().toLowerCase();
     const apps = DesktopEntries.applications.values.filter(e => !e.noDisplay);
-    if (q === "") return apps.sort((a, b) => a.name.localeCompare(b.name));
+    if (q === "") return apps.sort((a, b) => uses(b) - uses(a) || a.name.localeCompare(b.name));
     return apps
-      .map(e => ({ e, s: score(e, q) }))
+      .map(e => ({ e, s: score(e, q), u: uses(e) }))
       .filter(x => x.s > 0)
-      .sort((a, b) => b.s - a.s || a.e.name.localeCompare(b.e.name))
+      .sort((a, b) => b.s - a.s || b.u - a.u || a.e.name.localeCompare(b.e.name))
       .map(x => x.e);
   }
 
