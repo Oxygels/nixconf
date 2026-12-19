@@ -13,12 +13,6 @@
     ./packages.nix
     ./ssh.nix
     ./claude-code.nix
+    ./bat.nix
   ];
-
-  programs.bat = {
-    enable = true;
-    config = {
-      theme = "Catppuccin Mocha";
-    };
-  };
 }
