@@ -41,4 +41,3 @@ while read -r name type repo branch; do
 done <<<"$inputs"
 
 nix flake lock "${args[@]}"
-git --no-pager diff -- flake.lock
