@@ -1,162 +1,162 @@
 {
-    "nodes": {
-        "disko": {
-            "inputs": {
-                "nixpkgs": [
-                    "nixpkgs"
-                ]
-            },
-            "locked": {
-                "lastModified": 1796676218,
-                "narHash": "sha256-EyuYIgWgkbFl8xgHlIFr/5bZLhodge8AYVWKnc/bGm8=",
-                "owner": "nix-community",
-                "repo": "disko",
-                "rev": "4c5311618475463ea759d4a6f8db95e135e665e4",
-                "type": "github"
-            },
-            "original": {
-                "owner": "nix-community",
-                "repo": "disko",
-                "type": "github"
-            }
-        },
-        "flake-compat": {
-            "flake": false,
-            "locked": {
-                "lastModified": 1767039857,
-                "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
-                "owner": "edolstra",
-                "repo": "flake-compat",
-                "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
-                "type": "github"
-            },
-            "original": {
-                "owner": "edolstra",
-                "repo": "flake-compat",
-                "type": "github"
-            }
-        },
-        "home-manager": {
-            "inputs": {
-                "nixpkgs": [
-                    "nixpkgs"
-                ]
-            },
-            "locked": {
-                "lastModified": 1796710576,
-                "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
-                "owner": "nix-community",
-                "repo": "home-manager",
-                "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
-                "type": "github"
-            },
-            "original": {
-                "owner": "nix-community",
-                "repo": "home-manager",
-                "type": "github"
-            }
-        },
-        "nixconf-s-wsl": {
-            "flake": false,
-            "locked": {
-                "lastModified": 1796739190,
-                "narHash": "sha256-/1VAsk+2rydVEK3PMcqZBVAfU/eBKA0dZGMys7ymiNk=",
-                "ref": "refs/heads/main",
-                "rev": "658ee32f33d332fa6789b4cd37524cb42f6e1d86",
-                "revCount": 2,
-                "type": "git",
-                "url": "ssh://git@github.com/Oxygels/nixconf-s-wsl.git"
-            },
-            "original": {
-                "type": "git",
-                "url": "ssh://git@github.com/Oxygels/nixconf-s-wsl.git"
-            }
-        },
-        "nixos-wsl": {
-            "inputs": {
-                "flake-compat": "flake-compat",
-                "nixpkgs": [
-                    "nixpkgs"
-                ]
-            },
-            "locked": {
-                "lastModified": 1796593993,
-                "narHash": "sha256-ERO4g/HzYNwGTCDuCQ1cwWFWGYprVeoDPrnUgRm5jFE=",
-                "owner": "nix-community",
-                "repo": "NixOS-WSL",
-                "rev": "d5e30e2304ee8edc8e3107d8b7fa97bc1833858d",
-                "type": "github"
-            },
-            "original": {
-                "owner": "nix-community",
-                "repo": "NixOS-WSL",
-                "type": "github"
-            }
-        },
-        "nixpkgs": {
-            "locked": {
-                "lastModified": 1796744902,
-                "narHash": "sha256-u2LLmUArsJ5OkX4D0zcG8shGKfTUV5uwCQ0qKbUgG78=",
-                "owner": "NixOS",
-                "repo": "nixpkgs",
-                "rev": "19417709561cd34086081d06f3a80570f69f940b",
-                "type": "github"
-            },
-            "original": {
-                "owner": "NixOS",
-                "ref": "nixos-unstable",
-                "repo": "nixpkgs",
-                "type": "github"
-            }
-        },
-        "root": {
-            "inputs": {
-                "disko": "disko",
-                "home-manager": "home-manager",
-                "nixconf-s-wsl": "nixconf-s-wsl",
-                "nixos-wsl": "nixos-wsl",
-                "nixpkgs": "nixpkgs",
-                "nixconf-s": "nixconf-s",
-                "sops-nix": "sops-nix"
-            }
-        },
-        "nixconf-s": {
-            "flake": false,
-            "locked": {
-                "lastModified": 1797091312,
-                "narHash": "sha256-2XeTIxsY1H+qHxax7QRiy7XKSBJlqPXpJ6PaC9ebhTc=",
-                "ref": "refs/heads/main",
-                "rev": "47fc51415eae8b60ef4709483076e184b9a57581",
-                "revCount": 1,
-                "type": "git",
-                "url": "ssh://git@github.com/Oxygels/nixconf-s.git"
-            },
-            "original": {
-                "type": "git",
-                "url": "ssh://git@github.com/Oxygels/nixconf-s.git"
-            }
-        },
-        "sops-nix": {
-            "inputs": {
-                "nixpkgs": [
-                    "nixpkgs"
-                ]
-            },
-            "locked": {
-                "lastModified": 1796436265,
-                "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
-                "owner": "Mic92",
-                "repo": "sops-nix",
-                "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
-                "type": "github"
-            },
-            "original": {
-                "owner": "Mic92",
-                "repo": "sops-nix",
-                "type": "github"
-            }
-        }
+  "nodes": {
+    "disko": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796912355,
+        "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
+        "owner": "nix-community",
+        "repo": "disko",
+        "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "disko",
+        "type": "github"
+      }
     },
-    "root": "root",
-    "version": 7
+    "flake-compat": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796790674,
+        "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "nixconf-s": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797091312,
+        "narHash": "sha256-2XeTIxsY1H+qHxax7QRiy7XKSBJlqPXpJ6PaC9ebhTc=",
+        "ref": "refs/heads/main",
+        "rev": "47fc51415eae8b60ef4709483076e184b9a57581",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/Oxygels/nixconf-s.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/Oxygels/nixconf-s.git"
+      }
+    },
+    "nixconf-s-wsl": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796739190,
+        "narHash": "sha256-/1VAsk+2rydVEK3PMcqZBVAfU/eBKA0dZGMys7ymiNk=",
+        "ref": "refs/heads/main",
+        "rev": "658ee32f33d332fa6789b4cd37524cb42f6e1d86",
+        "revCount": 2,
+        "type": "git",
+        "url": "ssh://git@github.com/Oxygels/nixconf-s-wsl.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/Oxygels/nixconf-s-wsl.git"
+      }
+    },
+    "nixos-wsl": {
+      "inputs": {
+        "flake-compat": "flake-compat",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796862962,
+        "narHash": "sha256-n9qu+l9Jg17z411vKhA66TielQtQVNqksrh4iAwoUYg=",
+        "owner": "nix-community",
+        "repo": "NixOS-WSL",
+        "rev": "c3d52288eab6bdadab14f658c426727278e8176d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "NixOS-WSL",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797034271,
+        "narHash": "sha256-WqFAON6PZ0VSceZY3NTGkt5GNA4vTv98Nanwh+jdxsw=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "d66c6621a7fe94c78e8fd504187b709d0540e8b7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "disko": "disko",
+        "home-manager": "home-manager",
+        "nixconf-s": "nixconf-s",
+        "nixconf-s-wsl": "nixconf-s-wsl",
+        "nixos-wsl": "nixos-wsl",
+        "nixpkgs": "nixpkgs",
+        "sops-nix": "sops-nix"
+      }
+    },
+    "sops-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796436265,
+        "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
 }

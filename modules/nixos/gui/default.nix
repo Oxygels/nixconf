@@ -24,6 +24,7 @@
     enable = true;
     settings = {
       animation = "matrix";
+      tty = 2;
     };
   };
 
