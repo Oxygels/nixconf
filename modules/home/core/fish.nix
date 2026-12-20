@@ -41,7 +41,7 @@
         for p in $argv
           set -a pkgs nixpkgs#$p
         end
-        nix shell -s NIX_SHELL $argv[1] $pkgs
+        NIXPKGS_ALLOW_UNFREE=1 nix shell --impure -s NIX_SHELL $argv[1] $pkgs
       '';
       nixdiff = ''
         # Diff current system against a previous generation (default: 1 back, 2 = 2 back, ...)
