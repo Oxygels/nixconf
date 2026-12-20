@@ -15,6 +15,21 @@ Singleton {
   readonly property bool charging: _status === "Charging" || _status === "Full"
   readonly property real fraction: available ? _capacity / 100 : 0
 
+  // Critical notification once per discharge below lowThreshold; re-armed on charge.
+  readonly property int lowThreshold: 20
+  property bool _lowNotified: false
+
+  function _checkLow() {
+    if (!available || charging) {
+      _lowNotified = false;
+      return;
+    }
+    if (_lowNotified || capacity >= lowThreshold) return;
+    _lowNotified = true;
+    Notifications.send("Battery low", capacity + "% remaining. Plug in the charger.",
+      "critical", "Battery");
+  }
+
   Process {
     id: proc
     command: ["sh", "-c", "for b in /sys/class/power_supply/BAT*; do [ -r \"$b/capacity\" ] && cat $b/capacity $b/status; done"]
@@ -31,6 +46,7 @@ Singleton {
         }
         root._capacity = cap;
         root._status = status;
+        root._checkLow();
       }
     }
   }

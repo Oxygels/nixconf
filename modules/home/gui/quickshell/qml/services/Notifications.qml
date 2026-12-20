@@ -8,6 +8,13 @@ import Quickshell.Services.Notifications
 Singleton {
   readonly property alias list: server.trackedNotifications
 
+  // Send a notification through the D-Bus server (ours, or whichever owns it).
+  // urgency: "low" | "normal" | "critical".
+  function send(summary, body, urgency, app) {
+    Quickshell.execDetached(["notify-send", "-u", urgency || "normal",
+      "-a", app || "quickshell", summary, body || ""]);
+  }
+
   NotificationServer {
     id: server
     bodySupported: true
