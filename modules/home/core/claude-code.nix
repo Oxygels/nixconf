@@ -5,8 +5,7 @@
     package = pkgs.claude-code;
     context = ./claude/CLAUDE.md;
     settings = {
-      model = "sonnet";
-      advisorModel = "opus";
+      model = "opus";
       effortLevel = "medium";
       preferredNotifChannel = "notifications_disabled";
     };
