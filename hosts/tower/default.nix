@@ -18,6 +18,11 @@
     "ntfs:ntfs_defaults" = "uid=$UID,gid=$GID";
   };
 
+  # VTube Studio: port 25565, LAN only (enp10s0, IPv4 local subnet)
+  networking.firewall.extraInputRules = ''
+    iifname "enp10s0" ip saddr 192.168.1.0/24 meta l4proto { tcp, udp } th dport 25565 accept
+  '';
+
   system.stateVersion = "26.05";
 
   fileSystems."/mnt/games" = {
