@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Hyprland
 import qs.components
 import qs.theme
 
@@ -39,11 +38,8 @@ PopupWindow {
   implicitWidth: 280
   implicitHeight: box.implicitHeight
 
-  HyprlandFocusGrab {
-    active: popup.visible
-    windows: [popup]
-    onCleared: popup.visible = false
-  }
+  // Native popup grab: takes keys (ESC) and closes on any click outside.
+  grabFocus: true
 
   Rectangle {
     id: box

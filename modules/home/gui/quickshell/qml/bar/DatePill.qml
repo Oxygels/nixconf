@@ -10,10 +10,6 @@ Pill {
   // Bar window the calendar is anchored to.
   required property var window
 
-  // Keys reach the bar surface, not the popup, until the popup is clicked.
-  focus: calendar.visible
-  Keys.onEscapePressed: calendar.visible = false
-
   SystemClock { id: clock; precision: SystemClock.Minutes }
 
   Label { text: ""; color: Theme.peach }

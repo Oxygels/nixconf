@@ -17,8 +17,6 @@ PanelWindow {
   color: "transparent"
   implicitHeight: Theme.barHeight
   anchors { top: true; left: true; right: true }
-  // Layer surfaces get no keys by default; take them when clicked (calendar ESC).
-  WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
 
   // Left
   WindowTitle {
