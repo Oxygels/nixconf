@@ -14,6 +14,7 @@
       package = pkgs.nerd-fonts.caskaydia-cove;
     };
     settings = {
+      copy_on_select = "clipboard";
       background_opacity = 0.4;
       confirm_os_window_close = 0;
       remember_window_size = false;
