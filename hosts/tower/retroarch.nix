@@ -1,0 +1,39 @@
+{ config, pkgs, ... }:
+let
+  root = "${config.home.homeDirectory}/RetroArch";
+in
+{
+  programs.retroarch = {
+    enable = true;
+    # Cores come from nixpkgs (pkgs.libretro.*)
+    cores = {
+      beetle-psx-hw.enable = true; # PS1
+      pcsx2.enable = true; # PS2
+      melondsds.enable = true; # DS (plain melonds needs an executable stack, glibc refuses to load it)
+    };
+    settings = {
+      menu_driver = "xmb"; # PS3-style menu
+      video_fullscreen = "true"; # Not via a Hyprland rule: RetroArch would keep its windowed size
+      rgui_browser_directory = "${root}/Game";
+      savefile_directory = "${root}/Save";
+      system_directory = "${root}/System";
+      # Save/<Core>
+      sort_savefiles_by_content_enable = "false";
+      sort_savefiles_enable = "true";
+      # Core options, one file for all cores. Read-only: edit here, not in RetroArch.
+      global_core_options = "true";
+      core_options_path = "${pkgs.writeText "retroarch-core-options.cfg" ''
+        pcsx2_shared_memory_cards = "disabled"
+        # "blow" or "noise" fakes mic input for DS games that need it
+        melonds_mic_input = "silence"
+        melonds_show_mic_state = "disabled"
+        melonds_show_current_layout = "disabled"
+      ''}"; # PS2: per-game memory cards in Save, not shared ones in System
+    };
+  };
+
+  # Create the folders (RetroArch ignores savefile_directory if it doesn't exist)
+  home.file."RetroArch/Save/.keep".text = "";
+  home.file."RetroArch/System/.keep".text = "";
+  home.file."RetroArch/Game/.keep".text = "";
+}
