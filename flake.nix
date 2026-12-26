@@ -55,7 +55,7 @@
           gui ? true,
           disk ? true,
           secrets ? true,
-          secretModules ? [ "${nixconf-s}/home" ],
+          secretsRepo ? nixconf-s,
           extraModules ? [ ],
         }:
         nixpkgs.lib.nixosSystem {
@@ -77,7 +77,10 @@
                 ./hosts/${hostname}/home.nix
               ]
               ++ nixpkgs.lib.optional gui ./modules/home/gui
-              ++ nixpkgs.lib.optionals secrets ([ sops-nix.homeManagerModules.sops ] ++ secretModules);
+              ++ nixpkgs.lib.optionals secrets [
+                sops-nix.homeManagerModules.sops
+                "${secretsRepo}/home"
+              ];
             }
           ]
           ++ nixpkgs.lib.optionals gui [
@@ -89,6 +92,7 @@
             # real value comes only from `--argstr device` on the disko CLI.
             (import ./modules/nixos/core/disk-config.nix { })
           ]
+          ++ nixpkgs.lib.optional secrets "${secretsRepo}"
           ++ extraModules;
         };
     in
@@ -108,11 +112,8 @@
           gui = false;
           disk = false;
           secrets = true;
-          secretModules = [ "${nixconf-s-wsl}/home" ];
-          extraModules = [
-            nixos-wsl.nixosModules.default
-            "${nixconf-s-wsl}"
-          ];
+          secretsRepo = nixconf-s-wsl;
+          extraModules = [ nixos-wsl.nixosModules.default ];
         };
       };
       packages.x86_64-linux = {

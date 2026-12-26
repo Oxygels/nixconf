@@ -59,11 +59,11 @@
     "nixconf-s": {
       "flake": false,
       "locked": {
-        "lastModified": 1797091312,
-        "narHash": "sha256-2XeTIxsY1H+qHxax7QRiy7XKSBJlqPXpJ6PaC9ebhTc=",
+        "lastModified": 1798281482,
+        "narHash": "sha256-4nWraw0QAowvFdzVDsxE4IwweYu40DtCxAQIS9rNrlU=",
         "ref": "refs/heads/main",
-        "rev": "47fc51415eae8b60ef4709483076e184b9a57581",
-        "revCount": 1,
+        "rev": "250b7cffa2bda3b86c00216b343e422108913c48",
+        "revCount": 2,
         "type": "git",
         "url": "ssh://git@github.com/Oxygels/nixconf-s.git"
       },
