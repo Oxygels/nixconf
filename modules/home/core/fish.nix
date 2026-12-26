@@ -17,6 +17,7 @@
       lf = "lfcd";
       f = "fastfetch";
       b = "btop";
+      nt = "nix-tree";
       tl = "trash-list";
       te = "trash-empty";
       p = "ps aux | rg -v '(ps aux|rg -)' | rg -i";

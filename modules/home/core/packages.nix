@@ -11,5 +11,6 @@
     openssl
     lsof
     nvtop
+    nix-tree
   ];
 }
