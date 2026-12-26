@@ -44,7 +44,7 @@
         end
         NIXPKGS_ALLOW_UNFREE=1 nix shell --impure -s NIX_SHELL $argv[1] $pkgs
       '';
-      nixdiff = ''
+      nd = ''
         # Diff current system against a previous generation (default: 1 back, 2 = 2 back, ...)
         set -l gen 2
         if set -q argv[1]
