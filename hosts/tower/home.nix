@@ -1,5 +1,8 @@
 {
-  imports = [ ./retroarch.nix ];
+  imports = [
+    ./obs.nix
+    ./retroarch.nix
+  ];
 
   # Disable subpixel rendering for the OLED screen
   fonts.fontconfig = {
