@@ -81,6 +81,8 @@
 
       render = {
         cm_auto_hdr = false;
+        # Crashes Hyprland 0.57.2 (SEGV in CSurfaceStateQueue::tryProcess) with Vulkan apps like RetroArch
+        commit_timing_enabled = false;
       };
 
       misc = {
