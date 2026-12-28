@@ -34,6 +34,8 @@ in
               hl.exec_cmd("systemctl --user start hyprpolkitagent")
               -- Start now instead of waiting for graphical-session.target.
               hl.exec_cmd("systemctl --user start hyprpaper")
+              -- Layouts are "us, fr": start on fr.
+              hl.exec_cmd("hyprctl switchxkblayout all 1")
             end
           '')
         ];

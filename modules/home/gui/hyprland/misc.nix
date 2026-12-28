@@ -6,11 +6,15 @@
   wayland.windowManager.hyprland.settings = {
     config = {
       input = {
-        kb_layout = "fr, us";
+        # us first: Wine maps game keys from the first layout.
+        # event.nix switches to fr at startup.
+        kb_layout = "us, fr";
         kb_variant = "";
         kb_model = "";
         kb_options = "grp:win_space_toggle";
         kb_rules = "";
+        # Binds follow the active layout, not the first one.
+        resolve_binds_by_sym = true;
 
         repeat_delay = 300;
         repeat_rate = 50;

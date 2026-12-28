@@ -11,10 +11,12 @@ let
 in
 {
   wayland.windowManager.hyprland.settings = {
+    # code:N = physical key, so these work in both layouts.
+    # 10-15: number row 1-6 (& é " ' ( -), 61: ! on fr, / on us.
     bind = [
       {
         _args = [
-          "SUPER + exclam"
+          "SUPER + code:61"
           (lua ''hl.dsp.exec_cmd("${uwsm}hyprshutdown")'')
         ];
       }
@@ -114,37 +116,37 @@ in
 
       {
         _args = [
-          "SUPER + ampersand"
+          "SUPER + code:10"
           (lua "hl.dsp.focus({ workspace = 1 })")
         ];
       }
       {
         _args = [
-          "SUPER + eacute"
+          "SUPER + code:11"
           (lua "hl.dsp.focus({ workspace = 2 })")
         ];
       }
       {
         _args = [
-          "SUPER + quotedbl"
+          "SUPER + code:12"
           (lua "hl.dsp.focus({ workspace = 3 })")
         ];
       }
       {
         _args = [
-          "SUPER + apostrophe"
+          "SUPER + code:13"
           (lua "hl.dsp.focus({ workspace = 4 })")
         ];
       }
       {
         _args = [
-          "SUPER + parenleft"
+          "SUPER + code:14"
           (lua "hl.dsp.focus({ workspace = 5 })")
         ];
       }
       {
         _args = [
-          "SUPER + minus"
+          "SUPER + code:15"
           (lua "hl.dsp.focus({ workspace = 6 })")
         ];
       }
@@ -158,37 +160,37 @@ in
 
       {
         _args = [
-          "SUPER + SHIFT + ampersand"
+          "SUPER + SHIFT + code:10"
           (lua "hl.dsp.window.move({ workspace = 1 })")
         ];
       }
       {
         _args = [
-          "SUPER + SHIFT + eacute"
+          "SUPER + SHIFT + code:11"
           (lua "hl.dsp.window.move({ workspace = 2 })")
         ];
       }
       {
         _args = [
-          "SUPER + SHIFT + quotedbl"
+          "SUPER + SHIFT + code:12"
           (lua "hl.dsp.window.move({ workspace = 3 })")
         ];
       }
       {
         _args = [
-          "SUPER + SHIFT + apostrophe"
+          "SUPER + SHIFT + code:13"
           (lua "hl.dsp.window.move({ workspace = 4 })")
         ];
       }
       {
         _args = [
-          "SUPER + SHIFT + parenleft"
+          "SUPER + SHIFT + code:14"
           (lua "hl.dsp.window.move({ workspace = 5 })")
         ];
       }
       {
         _args = [
-          "SUPER + SHIFT + minus"
+          "SUPER + SHIFT + code:15"
           (lua "hl.dsp.window.move({ workspace = 6 })")
         ];
       }
