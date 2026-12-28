@@ -12,6 +12,7 @@ in
       melondsds.enable = true; # DS (plain melonds needs an executable stack, glibc refuses to load it)
     };
     settings = {
+      video_driver = "vulkan";
       menu_driver = "xmb"; # PS3-style menu
       video_fullscreen = "true"; # Not via a Hyprland rule: RetroArch would keep its windowed size
       rgui_browser_directory = "${root}/Game";
@@ -24,6 +25,9 @@ in
       global_core_options = "true";
       core_options_path = "${pkgs.writeText "retroarch-core-options.cfg" ''
         pcsx2_shared_memory_cards = "disabled"
+        # GSdx flashes textures in NFS Most Wanted
+        pcsx2_renderer = "paraLLEl-GS"
+
         # "blow" or "noise" fakes mic input for DS games that need it
         melonds_mic_input = "silence"
         melonds_show_mic_state = "disabled"
