@@ -8,6 +8,7 @@
     ./neovim.nix
     ./fish.nix
     ./git.nix
+    ./lazygit.nix
     ./vars.nix
     ./btop.nix
     ./packages.nix

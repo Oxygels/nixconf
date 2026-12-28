@@ -7,7 +7,6 @@
     ripgrep
     fd
     fzf
-    lazygit
     openssl
     lsof
     nvtop
