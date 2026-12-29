@@ -10,6 +10,7 @@ in
       beetle-psx-hw.enable = true; # PS1
       pcsx2.enable = true; # PS2
       melondsds.enable = true; # DS (plain melonds needs an executable stack, glibc refuses to load it)
+      citra.enable = true; # 3DS
     };
     settings = {
       video_driver = "vulkan";
