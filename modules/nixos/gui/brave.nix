@@ -14,5 +14,7 @@
     RestoreOnStartupURLs = [ "https://www.google.com" ];
     PasswordManagerEnabled = false;
     DefaultNotificationsSetting = 2; # block all site notification requests
+    DnsOverHttpsMode = "secure"; # no plaintext fallback
+    DnsOverHttpsTemplates = "https://cloudflare-dns.com/dns-query";
   };
 }
