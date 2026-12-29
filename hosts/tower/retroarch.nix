@@ -11,6 +11,7 @@ in
       pcsx2.enable = true; # PS2
       melondsds.enable = true; # DS (plain melonds needs an executable stack, glibc refuses to load it)
       citra.enable = true; # 3DS
+      dolphin.enable = true; # GameCube / Wii
     };
     settings = {
       video_driver = "vulkan";
@@ -41,4 +42,19 @@ in
   home.file."RetroArch/Save/.keep".text = "";
   home.file."RetroArch/System/.keep".text = "";
   home.file."RetroArch/Game/.keep".text = "";
+
+  # Wii games
+
+  # "Classic Controller Pro" on port 1, same button layout as Citra.
+  # A remap for content in Game/Wii, since dolphin_wiimote_default_device has no effect.
+  # Device id: (5 << 8) | RETRO_DEVICE_JOYPAD
+  xdg.configFile."retroarch/config/remaps/dolphin-emu/Wii.rmp".text = ''
+    input_libretro_device_p1 = "1281"
+  '';
+
+  # Dolphin needs its Sys data (per-game fixes, fonts, shaders), which the core package lacks.
+  # Copied so the whole 900 MB source doesn't stay in the closure.
+  home.file."RetroArch/System/dolphin-emu/Sys".source = pkgs.runCommand "dolphin-libretro-sys" { } ''
+    cp -r ${pkgs.libretro.dolphin.src}/Data/Sys $out
+  '';
 }
