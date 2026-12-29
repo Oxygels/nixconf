@@ -60,7 +60,7 @@ in
       {
         _args = [
           "SUPER + F1"
-          (lua ''hl.dsp.exec_cmd("hyprlock & systemctl suspend")'')
+          (lua ''hl.dsp.exec_cmd("systemctl suspend")'')
         ];
       }
       {

@@ -5,6 +5,7 @@
     ./bind.nix
     ./env.nix
     ./event.nix
+    ./hypridle.nix
     ./hyprlock.nix
     ./misc.nix
     ./packages.nix
