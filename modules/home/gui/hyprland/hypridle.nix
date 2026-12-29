@@ -8,7 +8,8 @@ in
   services.hypridle = {
     enable = true;
     settings.general = {
-      lock_cmd = "${lib.getExe' pkgs.procps "pidof"} hyprlock || ${hyprlock}";
+      # No fade: suspend would freeze it halfway, blinking the desktop on resume.
+      lock_cmd = "${lib.getExe' pkgs.procps "pidof"} hyprlock || ${hyprlock} --no-fade-in";
       # hypridle delays the suspend until the session is locked.
       before_sleep_cmd = "${lib.getExe' pkgs.systemd "loginctl"} lock-session";
       # Resume re-adds all keyboards, which resets them to the first layout (us).
