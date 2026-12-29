@@ -1,48 +1,107 @@
 # AGENTS.md
 
-## What this is
+Personal NixOS flake for three hosts (`tower`, `laptop`, `wsl`), using home-manager and disko.
 
-Personal NixOS flake config for multiple hosts (`tower`, `laptop`, `wsl`), managed with
-home-manager and disko. Three hosts share a common module base and opt in/out of GUI, disk
-partitioning, and secrets via flags passed to a `mkHost` builder in `flake.nix`.
+## Rules
+
+- **Never run `nix flake update` without an input name, or on any input except `nixconf-s`/`nixconf-s-wsl`.** It jumps to branch head and bypasses the cooldown (see Updating).
+- Only run `scripts/switch.sh` when explicitly asked. Never run it under sudo; it elevates itself.
+- `scripts/partition.sh` **destroys the target disk**. Fresh installs only, with explicit user confirmation.
+- After creating a file, run `git add -N <file>`. Flakes only see git-tracked files, so the build silently lacks it otherwise (e.g. "X is not a type" for a new QML component).
+- Never rewrite QML/config files wholesale; use targeted edits. Nerd Font icons are private-use glyphs that look blank in agent output and get dropped. Write glyphs as escapes (`"\uf017"`) and check `git diff` for lost ones.
+- Never put secrets in this repo or in Nix options: both git and the Nix store expose them.
 
 ## Commands
 
-- `nix flake check --no-build` — evaluate all `nixosConfigurations` and `packages` outputs without building. Use this after any change to `flake.nix` or modules.
-- `scripts/switch.sh [host]` — regenerate hardware config and `nh os switch . -H <host>` (defaults to current hostname). nh elevates itself, so don't run it under sudo; only run when explicitly asked.
-- `scripts/partition.sh /dev/xxx` — disko partition/format/mount. **Destroys the target disk.** Only for fresh installs, with explicit user confirmation.
-- `scripts/install.sh <host>` — `nixos-install` onto a disk already mounted by `partition.sh`.
-- `nix flake update <name>` — update one flake input to its branch head without bumping the rest. Only for `nixconf-s`/`nixconf-s-wsl`; use `scripts/update.sh` for the others (see below).
+- `nix flake check --no-build`: evaluates all hosts and packages. Run after any change to `flake.nix` or modules. There is no test suite; this is the correctness gate.
+- `scripts/switch.sh [host]`: regenerates the hardware config (except on `wsl`), then `nh os switch`. Defaults to the current hostname.
+- `scripts/update.sh`: updates the cooled flake inputs (see Updating).
+- `scripts/partition.sh /dev/xxx`: disko partition, format (LUKS) and mount.
+- `scripts/install.sh <host>`: `nixos-install` onto the disk mounted by `partition.sh`.
+- `scripts/ui/reset_launcher.sh`: clears the quickshell launcher's launch counts.
+
+## Layout
+
+| Path | Contents | Used by |
+|---|---|---|
+| `flake.nix` | inputs, `mkHost`, host definitions | all |
+| `hosts/<name>/` | `default.nix` (NixOS), `home.nix` (home-manager), generated `hardware-configuration.nix` where applicable | that host |
+| `modules/nixos/core`, `modules/home/core` | networking, security, shell, git, lf, fish, nvim, btop, direnv, claude-code, ssh | all |
+| `modules/nixos/gui`, `modules/home/gui` | Hyprland, quickshell, hyprlock, easyeffects, brave-origin, udev rules | `gui = true` |
+| `modules/nixos/core/disk-config.nix` | disko layout | `disk = true` |
+
+`modules/home/unstable/` is an empty, untracked leftover. Ignore it.
+
+### `mkHost` (`flake.nix`)
+
+Flags decide which modules a host gets: `gui`, `disk` and `secrets` (all default `true`), `secretsRepo` (default `nixconf-s`), `extraModules`. Follow this pattern for new optional subsystems.
+
+- `tower`, `laptop`: defaults.
+- `wsl`: `gui = false`, `disk = false`, `secretsRepo = nixconf-s-wsl`, plus the NixOS-WSL module.
+
+Module arguments differ:
+
+- NixOS modules get `inputs`, `hostname`, `username`.
+- home-manager modules get each input directly by name (no `inputs`), plus `hostname`, `username`.
+
+home-manager uses `useGlobalPkgs`, `useUserPackages` and `backupFileExtension = "bak"`. There is no separate `nixpkgs-unstable`; use `pkgs` everywhere.
+
+## Conventions
+
+- Prefer one file per program when it makes sense: config for tool `foo` goes in its own `foo.nix`, imported by the folder's `default.nix` (or the host's `home.nix`), not appended to an unrelated file. Example: `hosts/tower/retroarch.nix`.
+- Prefer home-manager options. If a config file can't be expressed that way, put it in `config/<program>/` next to the program's module and link it with `xdg.configFile`. Example: `modules/home/core/lf.nix`.
+- The disko `device` in the flake is a placeholder. The real one only comes from `partition.sh`.
+
+## Program notes
+
+### Quickshell (`modules/home/gui/quickshell/qml/`)
+
+- No hot reload: `~/.config/quickshell/default` links to the Nix store. Edits need a switch, then a shell restart (`quickshell kill` and relaunch, or relog).
+- If a change "isn't working", first check that `~/.config/quickshell/default/` contains it.
+- Check for load/parse errors without switching: `cd modules/home/gui/quickshell/qml && timeout 6 quickshell -p .`. The "Could not register notification server" warning is expected while the real shell runs. Popups need a click, so this doesn't exercise them.
+
+### Neovim (`modules/home/core/neovim.nix`)
+
+LazyVim. `init.lua`, `lua/` and `snippets/` are linked individually so `~/.config/nvim` stays writable for the lazy.nvim lockfile.
+
+### Claude Code (`modules/home/core/claude-code.nix`)
+
+- The global `CLAUDE.md` comes from `modules/home/core/claude/CLAUDE.md` on every host.
+- On `wsl`, sops owns `~/.claude/settings.json`, so `hosts/wsl/home.nix` forces `settings` to `{ }` to stop home-manager writing it.
+
+### RetroArch (`hosts/tower/retroarch.nix`)
+
+- `settings` become a read-only store file passed with `--appendconfig`. It overrides the writable `~/.config/retroarch/retroarch.cfg` on each launch.
+- RetroArch saves the merged result to `retroarch.cfg` on exit. Removing a key from Nix therefore leaves its old value there; delete that line by hand.
+- Settings not listed in Nix (e.g. RetroAchievements) are managed in the UI.
+- Core options are not merged: `core_options_path` points at a store file, so edit them in Nix only.
 
 ## Updating (7-day cooldown)
 
-`flake.nix` tracks branches, but `flake.lock` for every github: input is set to the newest commit that was public for at least 7 days, to lag behind supply-chain attacks (most are caught within days; nixpkgs committers can self-merge). **Never run `nix flake update` on these, with or without an input name; it jumps to branch head.**
+`flake.nix` tracks branches (`nixos-unstable`, `master`, ...), but `flake.lock` holds commits at least 7 days old. This lags behind supply-chain attacks, most of which are caught within days.
 
-- `scripts/update.sh` — asks the GitHub API for the newest commit older than 7 days on each input's branch and locks it via `nix flake lock --override-input`; `flake.nix` is untouched. Inputs come from `flake.lock`; `nixconf-s` and `nixconf-s-wsl` (private, ssh) are skipped (`SKIP` in `scripts/update.sh`). Review the `flake.lock` diff, then commit.
-- Skim `git log <old>..<new>` in nixpkgs/home-manager before committing; nixos-unstable/master move fast, so limit the skim to commits touching packages/options this config uses.
-- Bypass for urgent security fixes: `AGE=now scripts/update.sh` (or `AGE="2 days ago"`).
-- A picked commit may not be a Hydra-evaluated channel head, so a few packages can build locally instead of coming from cache.nixos.org.
-- Not cooled: transitive inputs that do not follow `nixpkgs` (`flake-utils`, `flake-compat`, `systems`), `nixconf-s`, and `nixconf-s-wsl`.
+1. Run `scripts/update.sh`. It locks each `github:` input to the newest old-enough commit and leaves `flake.nix` alone.
+2. Review the `flake.lock` diff.
+3. Skim `git log <old>..<new>` in nixpkgs and home-manager, only for packages/options used here.
 
-There is no test suite; `nix flake check` is the correctness gate.
+- Urgent security fix: `AGE=now scripts/update.sh` (or `AGE="2 days ago"`).
+- Some packages may build locally, since a picked commit may not be a Hydra-evaluated channel head.
+- Not cooled: `nixconf-s`, `nixconf-s-wsl`, and transitive inputs that don't follow `nixpkgs` (`flake-utils`, `flake-compat`, `systems`).
+- A new non-GitHub input must be added to `SKIP` in `scripts/update.sh`, or the script fails.
 
-## Architecture
+## Secrets
 
-- **`flake.nix`**: single `mkHost { hostname, username, gui ? true, disk ? true, secrets ? true, secretsRepo ? nixconf-s, extraModules ? [] }` builder used for all three `nixosConfigurations`. Flags control which module sets get appended to the NixOS module list and the home-manager import list — this is the pattern to follow for any new optional subsystem (see how `gui` and `secrets` are wired, both in the `let mkHost = ...` block and the per-host calls at the bottom).
-- **`hosts/<name>/`**: per-host NixOS config (`default.nix`), hardware config (checked into git, regenerated by `scripts/switch.sh`/`install.sh`), and `home.nix` for host-specific home-manager settings (monitor layout, host-specific packages). `wsl` runs with `gui = false; disk = false; secrets = true; secretsRepo = nixconf-s-wsl`. Its `home.nix` sets `programs.claude-code.settings = lib.mkForce { }` (home-manager then writes no `settings.json`) because sops owns `~/.claude/settings.json` there; `CLAUDE.md` still comes from the shared module.
-- **`modules/nixos/core`** and **`modules/home/core`**: always-on modules for every host (networking, security, shell, git, lf, fish, nvim via LazyVim, btop, direnv, claude-code, ssh).
-- **Config files that can't be expressed via home-manager options go in a `config/<program>/` folder next to the program's module** (`modules/home/core/config/` for core programs; same idea under `modules/home/gui/`). Reference them via `xdg.configFile` — e.g. lf's icons: `xdg.configFile."lf/icons".source = ./config/lf/icons;` in `lf.nix`. nvim (`neovim.nix`) links `init.lua`, `lua/` and `snippets/` individually so `~/.config/nvim` stays writable for lazy.nvim lockfiles.
-- **Claude Code** (`modules/home/core/claude-code.nix`): `CLAUDE.md` comes from `modules/home/core/claude/CLAUDE.md`.
-- **`modules/nixos/gui`** and **`modules/home/gui`**: Hyprland desktop stack (quickshell bar in QML, hyprlock, easyeffects, brave-origin, udev rules), only pulled in when `gui = true`.
-- **Quickshell QML (`modules/home/gui/quickshell/qml/`) does not hot-reload.** `~/.config/quickshell/default` is a symlink into the Nix store (`xdg.configFile."quickshell/default".source = ./qml`), so repo edits have no effect until `scripts/switch.sh` is run (only when the user asks). After switching, restart the running shell (`quickshell kill`, then relaunch, or relog). When a QML change "isn't working," first check that `~/.config/quickshell/default/...` actually contains the edit.
-  - After QML edits, verify for errors without switching: `cd modules/home/gui/quickshell/qml && timeout 6 quickshell -p .`. It launches the repo copy, prints load errors, then `timeout` kills it. The "Could not register notification server" warning is expected while the real shell runs. Popups need a click to exercise, so this only catches load/parse errors.
-  - Nerd Font icons are private-use glyphs that appear blank in agent output, so rewriting a file silently drops them. Never rewrite QML/config files wholesale; use targeted edits. When a glyph must be written or restored, use an escape (`"\uf017"`). Check `git diff` for lost glyphs before finishing.
-  - Flakes only see git-tracked files. After creating any new file, run `git add -N <file>` (intent-to-add, not a commit) or the switch builds without it (e.g. "X is not a type" for a new QML component).
-- **All inputs track moving branches** (`nixpkgs` = `nixos-unstable`, `home-manager` = `master`; none pinned to a release). There is no separate `nixpkgs-unstable`: every program uses `pkgs` directly from `core/` or `gui/`. `modules/home/unstable/` is an empty leftover dir (untracked).
-- **Secrets are not in this repo.** They live in separate private repos, pulled in as `flake = false` inputs and selected per host via `secretsRepo`, gated by the `secrets` flag. Each repo must have a root `default.nix` (imported as a NixOS module, `{ }` if unused) and `home/` (imported by home-manager):
-  - `nixconf-s` (`git+ssh://git@github.com/Oxygels/nixconf-s.git`): default for `tower`/`laptop`. Holds the sops-nix home module, rclone secret, and its own `.sops.yaml` (age key of the main machines).
-  - `nixconf-s-wsl` (`git+ssh://git@github.com/Oxygels/nixconf-s-wsl.git`): used by `wsl`. Holds a root `default.nix` (NixOS DNS settings), `home/` (sops, claude config), `secrets/claude.yaml` (encrypted `settings.json`, which contains the API token), and a separate `.sops.yaml` with the `wsl` age recipient.
-  - To edit a secret, clone the relevant repo and run `sops secrets/<file>.yaml` there. `sops.age.keyFile` is `~/.config/sops/age/keys.txt` on the target machine; the `wsl` key must be present on WSL.
-  - Bumping secrets requires `nix flake update nixconf-s` or `nix flake update nixconf-s-wsl`. Both repos must be pushed first; the `git+ssh` inputs read from GitHub, not the working tree.
-- **`disko`** module (`modules/nixos/core/disk-config.nix`) is imported with a placeholder `device`; the real device only comes from `--argstr device` via `scripts/partition.sh`, never from the flake itself.
-- home-manager is wired with `useGlobalPkgs`/`useUserPackages` and `backupFileExtension = "bak"`; all flake inputs are passed through as `extraSpecialArgs` to home-manager modules and as `specialArgs` (plus `hostname`/`username`) to NixOS modules.
+Secrets live in two private repos, `git+ssh://git@github.com/Oxygels/<repo>.git`, pulled in as `flake = false` inputs:
+
+- `nixconf-s` (`tower`, `laptop`): home-manager sops setup, rclone secret.
+- `nixconf-s-wsl` (`wsl`): NixOS DNS settings, home-manager sops and Claude config, `secrets/claude.yaml` (encrypted `settings.json` with the API token).
+
+Each repo needs a root `default.nix` (NixOS module, `{ }` if unused), a `home/` (home-manager module), and its own `.sops.yaml` with its hosts' age keys.
+
+To change a secret:
+
+1. Clone the repo and run `sops secrets/<file>.yaml` there.
+2. Commit and push. The inputs read from GitHub, not a local clone.
+3. Here, run `nix flake update nixconf-s` or `nix flake update nixconf-s-wsl`.
+
+The target machine decrypts with `~/.config/sops/age/keys.txt`, which must exist there.
