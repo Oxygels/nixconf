@@ -76,6 +76,7 @@
         no_blur = true;
         no_dim = true;
         opaque = true;
+        immediate = false; # Otherwise can freeze in fullscreen
         render_unfocused = true; # Else it blocks on hidden workspaces and Hyprland says "not responding"
       }
       {
