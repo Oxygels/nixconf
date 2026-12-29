@@ -51,6 +51,46 @@
         end
         nix store diff-closures (ls -t1d /nix/var/nix/profiles/system-*-link | head -$gen | tail -1) /run/current-system
       '';
+      x = ''
+        # Extract archives into the current directory (ex: x a.zip b.tar.gz)
+        if not set -q argv[1]
+          echo "usage: x <archive>..." >&2
+          return 2
+        end
+        set -l ret 0
+        for f in $argv
+          if not test -f "$f"
+            echo "x: $f: no such file" >&2
+            set ret 1
+            continue
+          end
+          # Tarballs, compressed or not (tar detects the compression)
+          if tar -tf $f 2>/dev/null | read -l first
+            tar -xf $f
+            or set ret 1
+            continue
+          end
+          # Check the content for the rest
+          switch (file -b --mime-type -- $f)
+            case 'application/*rar*'
+              unrar x -- $f
+            # Single compressed files (original is kept)
+            case 'application/*gzip'
+              gzip -dk -- $f
+            case 'application/*bzip2'
+              bzip2 -dk -- $f
+            case application/x-xz application/x-lzma
+              xz -dk -- $f
+            case 'application/*zstd'
+              zstd -d -- $f
+            # zip, 7z, iso, cab, rpm, jar, ... (fails if not an archive)
+            case '*'
+              7z x -- $f
+          end
+          or set ret 1
+        end
+        return $ret
+      '';
       lfcd = ''
         # Terminal file manager (changing directory on exit)
         # `command` is needed in case `lfcd` is aliased to `lf`.
