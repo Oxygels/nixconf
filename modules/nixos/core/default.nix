@@ -2,6 +2,7 @@
 {
   imports = [
     ./networkmanager.nix
+    ./dns.nix
     ./security.nix
     ./nix.nix
     ./memory.nix
