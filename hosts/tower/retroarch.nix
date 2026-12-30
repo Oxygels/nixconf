@@ -17,6 +17,8 @@ in
     settings = {
       video_driver = "vulkan";
       menu_driver = "xmb"; # PS3-style menu
+      xmb_menu_color_theme = "12"; # Sunbeam (enum xmb_color_theme in menu/menu_defines.h)
+      xmb_theme = "7"; # RetroSystem icons (enum xmb_icon_theme, same file)
       video_fullscreen = "true"; # Not via a Hyprland rule: RetroArch would keep its windowed size
       rgui_browser_directory = "${root}/Game";
       savefile_directory = "${root}/Save";
