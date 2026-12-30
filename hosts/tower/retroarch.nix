@@ -5,6 +5,7 @@ in
 {
   programs.retroarch = {
     enable = true;
+    # Fresh install: log in to RetroAchievements by hand (Settings > Achievements).
     # Cores come from nixpkgs (pkgs.libretro.*)
     cores = {
       beetle-psx-hw.enable = true; # PS1
@@ -38,10 +39,18 @@ in
     };
   };
 
-  # Create the folders (RetroArch ignores savefile_directory if it doesn't exist)
-  home.file."RetroArch/Save/.keep".text = "";
-  home.file."RetroArch/System/.keep".text = "";
-  home.file."RetroArch/Game/.keep".text = "";
+  home.file = {
+    # Create the folders (RetroArch ignores savefile_directory if it doesn't exist)
+    "RetroArch/Save/.keep".text = "";
+    "RetroArch/System/.keep".text = "";
+    "RetroArch/Game/.keep".text = "";
+
+    # Dolphin needs its Sys data (per-game fixes, fonts, shaders), which the core package lacks.
+    # Copied so the whole 900 MB source doesn't stay in the closure.
+    "RetroArch/System/dolphin-emu/Sys".source = pkgs.runCommand "dolphin-libretro-sys" { } ''
+      cp -r ${pkgs.libretro.dolphin.src}/Data/Sys $out
+    '';
+  };
 
   # Wii games
 
@@ -50,11 +59,5 @@ in
   # Device id: (5 << 8) | RETRO_DEVICE_JOYPAD
   xdg.configFile."retroarch/config/remaps/dolphin-emu/Wii.rmp".text = ''
     input_libretro_device_p1 = "1281"
-  '';
-
-  # Dolphin needs its Sys data (per-game fixes, fonts, shaders), which the core package lacks.
-  # Copied so the whole 900 MB source doesn't stay in the closure.
-  home.file."RetroArch/System/dolphin-emu/Sys".source = pkgs.runCommand "dolphin-libretro-sys" { } ''
-    cp -r ${pkgs.libretro.dolphin.src}/Data/Sys $out
   '';
 }
