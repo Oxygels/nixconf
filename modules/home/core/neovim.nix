@@ -1,57 +1,8 @@
-{ pkgs, lib, ... }:
-let
-  # Treesitter grammars pre-built by Nix, linked into stdpath("data")/site,
-  # which is on the runtimepath (and is nvim-treesitter's default install
-  # dir). This keeps nvim-treesitter from compiling parsers at runtime, so
-  # no C compiler is needed. Grammar revisions are pinned by
-  # nvim-treesitter itself. Everything else plugin-related is managed by
-  # lazy.nvim (see config/nvim/init.lua).
-  parserLangs = [
-    "bash"
-    "c"
-    "diff"
-    "dtd"
-    "go"
-    "gomod"
-    "gosum"
-    "gowork"
-    "html"
-    "javascript"
-    "jsdoc"
-    "json"
-    "json5"
-    "lua"
-    "luadoc"
-    "luap"
-    "markdown"
-    "markdown_inline"
-    "ninja"
-    "nix"
-    "printf"
-    "python"
-    "query"
-    "regex"
-    "ron"
-    "rst"
-    "rust"
-    "toml"
-    "tsx"
-    "typescript"
-    "vim"
-    "vimdoc"
-    "xml"
-    "yaml"
-  ];
-
-  treesitterParsers = pkgs.runCommand "nvim-treesitter-parsers" { } ''
-    mkdir -p $out
-    ${lib.concatStringsSep "\n" (
-      map (
-        lang: "ln -s ${pkgs.vimPlugins.nvim-treesitter-parsers.${lang}}/parser/${lang}.so $out/${lang}.so"
-      ) parserLangs
-    )}
-  '';
-in
+{
+  config,
+  pkgs,
+  ...
+}:
 {
   programs.neovim = {
     enable = true;
@@ -61,6 +12,9 @@ in
     extraLuaPackages = ps: [ ps.jsregexp ];
     # LSP servers, formatters and linters, available on the wrapped nvim's PATH
     extraPackages = with pkgs; [
+      # treesitter parsers are compiled at runtime by nvim-treesitter
+      gcc
+      tree-sitter
       # nix
       statix
       nixd
@@ -96,16 +50,15 @@ in
     ];
   };
 
-  xdg.dataFile = {
-    # Pre-built treesitter grammars
-    "nvim/site/parser".source = treesitterParsers;
-  };
-
   # Deploy config files individually so ~/.config/nvim stays a real directory
-  # (lazy.nvim writes lazy-lock.json and lazyvim.json into it).
+  # (lazy.nvim writes lazyvim.json into it).
   xdg.configFile = {
     "nvim/init.lua".source = ./config/nvim/init.lua;
     "nvim/lua".source = ./config/nvim/lua;
     "nvim/snippets".source = ./config/nvim/snippets;
+    # Links to the repo checkout, not the store, so :Lazy update can write it.
+    # ~/.local/state/nixconf points at the checkout; scripts/switch.sh sets it.
+    "nvim/lazy-lock.json".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.local/state/nixconf/modules/home/core/config/nvim/lazy-lock.json";
   };
 }

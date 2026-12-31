@@ -14,7 +14,7 @@ Personal NixOS flake for three hosts (`tower`, `laptop`, `wsl`), using home-mana
 ## Commands
 
 - `nix flake check --no-build`: evaluates all hosts and packages. Run after any change to `flake.nix` or modules. There is no test suite; this is the correctness gate.
-- `scripts/switch.sh [host]`: regenerates the hardware config (except on `wsl`), then `nh os switch`. Defaults to the current hostname.
+- `scripts/switch.sh [host]`: regenerates the hardware config (except on `wsl`), points `~/.local/state/nixconf` at this checkout, then `nh os switch`. Defaults to the current hostname.
 - `scripts/update.sh`: updates the cooled flake inputs (see Updating).
 - `scripts/partition.sh /dev/xxx`: disko partition, format (LUKS) and mount.
 - `scripts/install.sh <host>`: `nixos-install` onto the disk mounted by `partition.sh`.
@@ -62,7 +62,7 @@ home-manager uses `useGlobalPkgs`, `useUserPackages` and `backupFileExtension = 
 
 ### Neovim (`modules/home/core/neovim.nix`)
 
-LazyVim. `init.lua`, `lua/` and `snippets/` are linked individually so `~/.config/nvim` stays writable for the lazy.nvim lockfile.
+LazyVim. `init.lua`, `lua/` and `snippets/` are linked individually so `~/.config/nvim` stays writable. `lazy-lock.json` links to the repo checkout through `~/.local/state/nixconf` (set by `scripts/switch.sh`, so rerun it if the repo moves), so `:Lazy update` shows up in `git diff`; commit it. On another host, run `:Lazy restore` after pulling. Treesitter is fully managed by lazy (plugin, parsers, queries); parsers compile at runtime with the `gcc` and `tree-sitter` from `extraPackages`.
 
 ### Claude Code (`modules/home/core/claude-code.nix`)
 

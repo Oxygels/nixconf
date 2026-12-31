@@ -2,7 +2,7 @@ return {
     "saghen/blink.cmp",
     opts = {
         fuzzy = {
-            sorts = { "score", "sort_text", "score", "kind" },
+            sorts = { "exact", "score", "sort_text", "kind" },
         },
         completion = {
             menu = {

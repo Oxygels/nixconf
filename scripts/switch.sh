@@ -11,4 +11,9 @@ if [ "$host" != "wsl" ]; then
     > "$root/hosts/$host/hardware-configuration.nix"
 fi
 
+# Lets configs link to writable files in this checkout, wherever it is
+# (e.g. lazy-lock.json in modules/home/core/neovim.nix).
+mkdir -p "$HOME/.local/state"
+ln -sfn "$root" "$HOME/.local/state/nixconf"
+
 nh os switch "$root" -H "$host"
