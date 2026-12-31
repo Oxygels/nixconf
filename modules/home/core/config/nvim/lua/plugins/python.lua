@@ -2,7 +2,7 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
         servers = {
-            basedpyright = { mason = false },
+            ty = { mason = false },
             pyright = { mason = false, enabled = false },
             pyrefly = { mason = false, enabled = false },
             ruff = {

@@ -35,7 +35,7 @@
       clippy
       # python
       python3
-      basedpyright
+      ty
       # json / yaml
       vscode-langservers-extracted
       yaml-language-server
